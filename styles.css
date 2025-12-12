@@ -1,0 +1,136 @@
+:root{
+    --bg: #0f1226; /* 主背景 */
+    --text: #e7e8ee; /* 文字顏色 */
+    --x: #ff6b6b; /* X 顏色 (紅) */
+    --o: #4dd0el; /* O 顏色 (青) */
+    --win: #ffe066; /* 勝利顏色 (黃) */
+    --surface: #121430; /* 表面/按鈕背景 */
+    --board-bg: rgba(255,255,255,0.02); /* 棋盤背景漸變 */
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+    margin:0; 
+    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    background:var(--bg); 
+    color:var(--text); 
+    display:grid; 
+    place-items:center; 
+    padding:24px;
+}
+
+.container{ 
+    width: min(720px, 96%); 
+    text-align:center; 
+}
+h1{ 
+    margin:0 0 16px 0; 
+    font-size:24px; 
+    letter-spacing: 1.5px; /* 美化: 字間距 */
+}
+.status{ 
+    margin-bottom: 12px; 
+    font-size: 1.1em;
+    min-height: 25px; /* 確保狀態變化時不會跳動 */
+}
+
+/* 棋盤樣式 */
+.board{
+    display:grid; 
+    grid-template-columns: repeat(3, 1fr);
+    gap:12px; 
+    /* 使用文件的漸變背景 */
+    background: linear-gradient(180deg, var(--board-bg), rgba(255,255,255,0.01));
+    padding: 12px; 
+    border-radius: 14px; 
+    width:min(560px, 92%); 
+    aspect-ratio:1/1; 
+    transition: filter 0.3s;
+}
+/* UI/UX 改善: 禁用時的視覺反饋 */
+.board:has(button:disabled) {
+    filter: brightness(0.8);
+}
+
+
+/* 棋盤格樣式 */
+.cell{
+    border-radius:10px; 
+    background:linear-gradient(180deg, var(--surface), #0e1030); 
+    border:1px solid rgba(255,255,255,0.08); /* 邊框更明顯 */
+    font-size:48px;
+    font-weight:800;
+    display:grid; 
+    place-items:center; 
+    cursor:pointer;
+    user-select:none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    color: var(--text);
+    transition: background-color 0.1s, transform 0.1s;
+}
+.cell.x{ color:var(--x); }
+.cell.o{ color:var(--o); }
+.cell.win{ 
+    background:var(--win); 
+    color:#000; 
+    animation: pulse-win 0.5s infinite alternate; /* 勝利閃爍動畫 */
+}
+.cell:not(:disabled):hover{ 
+    transform: scale(1.02); /* 懸停放大效果 */
+    background: #1e224e;
+}
+.cell:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+@keyframes pulse-win {
+    from { box-shadow: 0 0 5px var(--win); }
+    to { box-shadow: 0 0 15px var(--win); }
+}
+
+/* 計分板樣式 */
+.scoreboard{ 
+    margin-top:20px; 
+    text-align:left; 
+    display:inline-block; 
+    background: #1a1e38; /* 計分板背景 */
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.scoreboard h2{ 
+    margin-bottom:8px; 
+    font-size:18px; 
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+}
+.scoreboard p {
+    margin: 4px 0;
+    font-size: 0.95em;
+}
+
+
+/* 控制區塊樣式 */
+.controls{ 
+    margin-top:20px; 
+}
+button{ 
+    padding:8px 15px;
+    font-size: 1em;
+    border-radius:10px; 
+    border:0; 
+    background:#40467a; /* 按鈕顏色 */
+    color:var(--text); 
+    cursor:pointer;
+    margin: 0 6px;
+    transition: background-color 0.2s;
+}
+button:hover:not(:disabled) {
+    background: #50568a;
+}
+button:disabled{ 
+    opacity:.6; 
+    cursor:not-allowed;
+}
